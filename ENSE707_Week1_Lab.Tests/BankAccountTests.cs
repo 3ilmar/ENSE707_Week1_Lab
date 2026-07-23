@@ -30,5 +30,16 @@ namespace ENSE707_Week1_Lab.Tests
             Assert.AreEqual(60, account.Balance);
         }
 
+        [TestMethod]
+        public void Withdraw_AmountGreaterThanBalance_ShouldFail()
+        {
+            BankAccount account = new BankAccount("Test User", 100);
+
+            bool result = account.Withdraw(150);
+
+            Assert.IsFalse(result);
+            Assert.AreEqual(100, account.Balance);
+        }
+
     }
 }
