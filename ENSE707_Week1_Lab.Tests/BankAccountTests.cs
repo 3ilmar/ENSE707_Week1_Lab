@@ -40,6 +40,39 @@ namespace ENSE707_Week1_Lab.Tests
             Assert.IsFalse(result);
             Assert.AreEqual(100, account.Balance);
         }
+        [TestMethod]
+        public void Constructor_NegativeOpeningBalance_ThrowsException()
+        {
+            Assert.ThrowsExactly<ArgumentException>(() =>
+                new BankAccount("Test User", -10));
+        }
 
+        [TestMethod]
+        public void Deposit_NegativeAmount_ThrowsException()
+        {
+            BankAccount account = new BankAccount("Test User", 100);
+
+            Assert.ThrowsExactly<ArgumentException>(() =>
+                account.Deposit(-20));
+        }
+
+        [TestMethod]
+        public void Withdraw_NegativeAmount_ThrowsException()
+        {
+            BankAccount account = new BankAccount("Test User", 100);
+
+            Assert.ThrowsExactly<ArgumentException>(() =>
+                account.Withdraw(-20));
+        }
+
+        [TestMethod]
+        public void CalculateTransactionFee_ValidAmount_ReturnsTwoPercentFee()
+        {
+            BankAccount account = new BankAccount("Test User", 100);
+
+            decimal fee = account.CalculateTransactionFee(200);
+
+            Assert.AreEqual(4.00m, fee);
+        }
     }
 }
